@@ -2,6 +2,9 @@
 config/config.local.php
 config/config_local.php
 
+# Local notes / docs
+docs/
+
 # OS & Editor clutter
 .DS_Store
 Thumbs.db

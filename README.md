@@ -1,26 +1,18 @@
-# FlowState TaskManager — Back-End Task Manager (PHP & MySQL)
+# FlowState TaskManager
 
-A personal task management web application built manually using **object-oriented PHP 8+ (PDO)**, **MySQL**, **semantic HTML5**, **responsive CSS3 (Grid & Flexbox with Light/Dark themes)**, and **Chart.js** for PHP/SQL-driven analytics — with zero PHP or JavaScript frameworks.
+A personal task manager web application built with PHP, MySQL, HTML5, CSS3, and Chart.js.
 
-**Live Demo:** [https://riadrahimbayov.alwaysdata.net/flowstate/public/index.php](https://riadrahimbayov.alwaysdata.net/flowstate/public/index.php)
+**Live Demo:** https://riadrahimbayov.alwaysdata.net/flowstate/public/index.php
 
-## Completed Chapters
+## Features
+- Create, edit, archive, and delete tasks with categories, priorities, statuses, due dates, progress, and tags
+- Update task statuses directly from the dashboard
+- Search, filter, and sort tasks with PHP & MySQL
+- Manage custom categories and tags
+- Analytics dashboard with Chart.js charts
+- CSV export, printable summary, and light/dark mode
 
-- [x] **Chapter 1:** Design, ER Diagram, 3NF Table Justifications & Architecture ([docs/01-design-and-architecture.md](docs/01-design-and-architecture.md))
-- [x] **Chapter 2:** MySQL Relational Schema (`sql/schema.sql`), Seed Data (`sql/seed.sql`) & Reference Queries (`sql/sample_queries.sql`)
-- [x] **Chapter 3:** Core PHP Infrastructure (`Database`, `Session`, `Helpers`), OOP Entity Models (`Task`, `Category`, `Priority`, `Status`, `Tag`) & PDO Repositories (`TaskRepository`, `MetaRepository`, `StatsRepository`)
-- [x] **Chapter 4:** Semantic HTML5 Layout, Custom Responsive Light/Dark CSS3 Design System, Task Create/Edit Form (`public/task_form.php`) & Categories/Tags CRUD (`public/manage_meta.php`)
-- [x] **Chapter 5:** Task Summary Dashboard (`public/index.php`), PHP/SQL Filtering/Sorting/Search, PHP Session Filter Persistence, Theme Switcher (`public/toggle_theme.php`), Live Session Activity Log, Overdue/Upcoming Alert Cards, Direct Inline Status Updates (`public/task_action.php`), CSV Export (`public/export_csv.php`) & Printable Summary (`public/print.php`)
-- [x] **Chapter 6:** Filtered SQL Analytics (including Tag M:N filter) & 6 Theme-Aware Chart.js Reports (`public/stats.php` + `public/assets/js/charts.js`)
-- [x] **Chapter 7:** Verification, Alwaysdata & Docker Deployment Guide ([docs/02-deployment-guide.md](docs/02-deployment-guide.md)) & Technical Report ([docs/technical-report.md](docs/technical-report.md))
-
-## Quick Start
-
-### Alwaysdata Remote Hosting
-See [docs/02-deployment-guide.md](docs/02-deployment-guide.md) for phpMyAdmin login/import steps, `config/config.local.php` setup, and Alwaysdata root directory configuration.
-
-### Local Docker (PHP 8.2 + MySQL 8.0)
-```bash
-docker compose up -d --build
-```
-Then visit `http://localhost:8080/`.
+## Setup
+1. Import `sql/schema.sql` and `sql/seed.sql` into your MySQL database.
+2. Copy `config/config.local.example.php` to `config/config.local.php` and fill in your database credentials.
+3. Point your web server root to `public/` (or run locally with `docker compose up -d`).
