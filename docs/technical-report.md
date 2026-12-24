@@ -1,18 +1,12 @@
-# Technical Report — FlowState TaskManager
+# Technical Summary — FlowState TaskManager
 
-**Author:** Riad Rahimbayov  
-**Stack:** Pure OOP PHP 8.2+, MySQL (InnoDB / UTF-8mb4), PDO, Semantic HTML5, CSS3 (Grid & Flexbox), Chart.js  
-
-## Project Summary (15 Lines)
-
-FlowState TaskManager is a single-user personal task manager engineered manually in object-oriented PHP 8+ and MySQL without any PHP or JavaScript frameworks.
-All persistent state, relational lookups, filtering, sorting, searching, status counts, and analytics aggregations execute exclusively through server-side PHP and SQL queries.
-The database follows Third Normal Form (3NF) across six InnoDB tables (`categories`, `priorities`, `statuses`, `tags`, `tasks`, and the associative `task_tags` junction table).
-The `tasks` ↔ `tags` many-to-many relationship enables cross-cutting labels across categories while enforcing referential integrity through composite primary keys and `ON DELETE CASCADE`.
-The codebase separates concerns into a PSR-4 autoloaded architecture with `Core` utilities (`Database`, `Session`, `Helpers`), encapsulated entity classes (`Task`, `Category`, `Priority`, `Status`, `Tag`), and `Repositories` (`TaskRepository`, `MetaRepository`, `StatsRepository`).
-Database security relies on a singleton PDO connection with native prepared statements (`PDO::ATTR_EMULATE_PREPARES => false`) to prevent SQL injection, paired with transactional writes for multi-table operations.
-Application security enforces strict output escaping (`htmlspecialchars` UTF-8) against XSS, per-session CSRF tokens on all POST mutations, `HttpOnly`/`SameSite=Lax` session cookies, allow-listed `ORDER BY` clauses, and server-side validation.
-PHP sessions manage flash notifications across Post-Redirect-Get flows, persist user filter/sort preferences, power a Light/Dark theme switcher, and record a live session activity log.
-To avoid N+1 database queries, task tags are hydrated in a single batched `IN (...)` query, and CSV exports neutralize leading formula characters against spreadsheet injection.
-The semantic HTML5 interface uses custom CSS Grid and Flexbox layouts with Light/Dark theming, mobile table-to-card adaptation, and dedicated `@media print` styling.
-Original features include direct inline status updates synchronized with completion percentages and timestamps (`created_at`, `updated_at`, `completed_at`), overdue/upcoming deadline alert panels, task archiving, full Category & Tag CRUD management, CSV export, printable summaries, and six filterable Chart.js reports powered by SQL `GROUP BY` aggregations.
+FlowState TaskManager is a personal task management web application developed manually in object-oriented PHP 8+ and MySQL without relying on PHP or front-end JavaScript frameworks.
+Its architecture separates responsibilities cleanly across a custom PSR-4 autoloader, `Core` services (`Database`, `Session`, `Helpers`), encapsulated entity classes (`Task`, `Category`, `Priority`, `Status`, `Tag`), and dedicated SQL `Repositories` (`TaskRepository`, `MetaRepository`, `StatsRepository`).
+The relational MySQL database follows Third Normal Form (3NF) across six InnoDB tables, resolving the many-to-many relationship between tasks and tags through the `task_tags` junction table with composite primary keys and cascading foreign keys.
+All CRUD actions, status counts, multi-criteria filtering, keyword searching, sorting, and analytics aggregations execute exclusively in PHP and MySQL using native PDO prepared statements (`ATTR_EMULATE_PREPARES => false`) to eliminate SQL injection.
+Multi-table writes run inside database transactions to preserve consistency, while task tags are hydrated in a single batched `IN (...)` query to avoid N+1 database queries.
+Security is reinforced with strict UTF-8 HTML escaping against XSS, per-session CSRF tokens on every POST action, allow-listed `ORDER BY` clauses, server-side input validation, `HttpOnly`/`SameSite=Lax` session cookies, and CSV formula-injection sanitization.
+PHP sessions power Post-Redirect-Get flash feedback, persistent filter states, a recent activity feed, and a zero-reload Light/Dark theme switcher backed by asynchronous session persistence.
+Business rules keep task data consistent automatically by syncing completion percentages and timestamps (`created_at`, `updated_at`, `completed_at`) whenever statuses change directly from the dashboard.
+The responsive, W3C-compliant HTML5 interface uses custom CSS Grid and Flexbox layouts with a persistent desktop sidebar, mobile card-adapted tables, CSV export, and a print-optimized report view.
+Finally, Chart.js renders six theme-aware statistical charts strictly from JSON datasets generated server-side by filtered MySQL `GROUP BY` queries.
